@@ -152,6 +152,12 @@ form.card{background:var(--card);border:1px solid var(--line);border-radius:var(
 .chip--bottom-right{bottom:12%;right:-6%}
 .chip--bottom-left{bottom:-2%;left:6%}
 .about .story .story-note{margin-top:22px}
+/* Datos de la marca (año, ciudad, CEO) resaltados en verde */
+.brand-facts{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.brand-facts li{display:grid;gap:2px;background:var(--forest);color:var(--on-dark);border-radius:16px;padding:12px 18px;min-width:140px;box-shadow:0 8px 20px rgba(29,94,45,.22)}
+.brand-facts span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;opacity:.8}
+.brand-facts b{font-size:1.15rem;font-weight:800}
+@media (max-width:480px){.brand-facts li{flex:1 1 100%}}
 .post .art--sleep{background:linear-gradient(135deg,#d6ecd5,#9fd0a3)}
 .post .art--beauty{background:linear-gradient(135deg,#fde9c8,#f2c27a)}
 .post .art--immunity{background:linear-gradient(135deg,#dbe7fb,#9db8ec)}
