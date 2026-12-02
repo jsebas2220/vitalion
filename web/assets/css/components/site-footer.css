@@ -1,0 +1,17 @@
+/* =========================================================
+   Componente: footer del sitio (inicio y tienda)
+   ========================================================= */
+footer.site{background:var(--forest-dark);color:color-mix(in srgb,var(--on-dark) 86%,transparent);border-top:1px solid color-mix(in srgb,var(--on-dark) 12%,transparent)}
+footer.site .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;padding-block:52px 28px}
+footer.site h4{margin:0 0 12px;color:var(--on-dark);font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+footer.site .legal{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on-dark) 18%,transparent);padding-top:18px;font-size:.8rem;opacity:.85;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+
+.foot-logo{background:var(--bg);border-radius:14px;padding:10px 14px;display:inline-block;line-height:0}
+.foot-logo img{height:72px;width:auto}
+.foot-tagline{margin-top:14px;max-width:36ch}
+
+@media (max-width:900px){footer.site .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer.site .wrap{grid-template-columns:1fr}}

@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienda · Vitalion</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: tienda e-commerce — anuncio, header centrado con logo, menú de categorías, banner promo, categorías en círculos, ofertas, compra por categoría con pestañas, testimonios, razones, Instagram, footer; barra inferior fija en celular */
+:root{
+  --bg:#ffffff;
+  --surface:#f4f8f3;
+  --mint:#d6ecd5;
+  --forest:#1d5e2d;
+  --forest-dark:#123f1d;
+  --ink:#16211a;
+  --muted:#5d6b61;
+  --line:#e2eae1;
+  --deal:#d4442a;
+  --gold:#eaa93b;
+  --on-dark:#ffffff;
+  --card:#ffffff;
+  --shadow:0 12px 30px rgba(18,63,29,.10);
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Outfit", "Segoe UI", system-ui, sans-serif;
+  --r:16px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1220px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.sec{padding-block:56px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--forest-dark)}
+.sec-head .link{font-weight:700;color:var(--forest);text-decoration:none;border-bottom:2px solid var(--mint)}
+.proto{background:var(--gold);color:#1b1b1b;font-size:.8rem;font-weight:700;text-align:center;padding:6px 16px}
+
+/* Anuncio */
+.announce{background:var(--forest-dark);color:var(--on-dark);font-size:.86rem;font-weight:500}
+.announce .wrap{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding-block:8px;text-align:center}
+.announce b{color:var(--mint)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-block:10px}
+.bar .left,.bar .right{display:flex;align-items:center;gap:4px}
+.bar .right{justify-content:flex-end}
+.icon-btn{position:relative;width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center}
+.icon-btn:hover{background:var(--surface)}
+.icon-btn .count{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--forest);color:var(--on-dark);font-size:.68rem;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.logo{display:block;line-height:0}
+.logo img{height:58px;width:auto}
+.left .label{font-weight:600;font-size:.9rem;margin-left:2px}
+nav.cats-nav{border-top:1px solid var(--line)}
+nav.cats-nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+nav.cats-nav a{display:block;padding:10px 14px;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--ink);border-bottom:2px solid transparent}
+nav.cats-nav a:hover{color:var(--forest);border-bottom-color:var(--forest)}
+nav.cats-nav a.deal{color:var(--deal)}
+@media (max-width:860px){nav.cats-nav{display:none}.left .label{display:none}.bar .right .hide-sm{display:none}.logo img{height:48px}}
+
+/* Banner */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%, #2f8a45 0%, var(--forest) 38%, var(--forest-dark) 100%);color:var(--on-dark)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-block:56px 48px}
+.hero .kicker{display:inline-block;background:var(--gold);color:#1b1b1b;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.2rem);margin-top:16px;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--mint)}
+.hero .big{display:inline-flex;align-items:baseline;gap:10px;margin-top:18px;font-weight:800;font-size:clamp(1.3rem,2.6vw,1.9rem)}
+.hero .big em{font-style:normal;font-family:var(--font-display);font-size:clamp(2.4rem,5vw,3.6rem);color:var(--gold);line-height:1}
+.hero .dates{margin-top:8px;color:color-mix(in srgb,var(--on-dark) 80%,transparent);font-weight:500}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn-gold{background:var(--gold);color:#1b1b1b}
+.btn-line{border-color:color-mix(in srgb,var(--on-dark) 60%,transparent);color:var(--on-dark)}
+.btn-green{background:var(--forest);color:var(--on-dark)}
+.hero .terms{margin-top:22px;font-size:.72rem;color:color-mix(in srgb,var(--on-dark) 62%,transparent);max-width:60ch}
+.hero-art{position:relative;height:380px;max-width:100%}
+.hero-art .float{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite}
+.hero-art .float:nth-child(2){animation-delay:-2s}.hero-art .float:nth-child(3){animation-delay:-4s}.hero-art .float:nth-child(4){animation-delay:-1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-10px) rotate(var(--rot,0deg))}}
+.leafs{position:absolute;inset:0;pointer-events:none;opacity:.12}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:36px 28px}.hero-art{height:260px}}
+
+/* Categorías en círculo */
+.circles{display:flex;gap:18px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;justify-content:space-between}
+.circle{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;font-weight:700;border:0;background:none;padding:0;min-width:104px}
+.circle .ring{width:112px;height:112px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;transition:transform .2s,border-color .2s}
+.circle:hover .ring{transform:translateY(-3px);border-color:var(--forest)}
+.circle small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:-6px}
+
+/* Tarjetas de producto */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.prod{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s,transform .2s}
+.prod:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.prod .pic{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:var(--r) var(--r) 0 0;display:grid;place-items:center;border:0;padding:0;width:100%}
+.prod .pic svg{height:76%;width:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.14))}
+.pill{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:4px 9px;background:var(--deal);color:#fff}
+.fav{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.08);color:var(--muted)}
+.fav[aria-pressed="true"]{color:var(--deal)}
+.fav[aria-pressed="true"] svg{fill:currentColor}
+.prod .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.prod .type{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.prod h3{font-family:var(--font-body);font-weight:700;font-size:1rem;line-height:1.3}
+.prod h3 button{border:0;background:none;padding:0;text-align:left;font-weight:700}
+.prod .ben{font-size:.84rem;color:var(--muted)}
+.prices{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;font-variant-numeric:tabular-nums}
+.prices .now{font-weight:800;font-size:1.12rem;color:var(--forest-dark)}
+.prices .now.deal{color:var(--deal)}
+.prices s{color:var(--muted);font-size:.86rem}
+.add{border:0;background:var(--forest);color:var(--on-dark);border-radius:999px;padding:10px 12px;font-weight:700;font-size:.9rem;margin-top:8px}
+.add:hover{background:var(--forest-dark)}
+
+/* Ofertas */
+.offers{background:var(--surface);border-block:1px solid var(--line)}
+.countdown{display:flex;gap:8px;font-variant-numeric:tabular-nums}
+.countdown div{background:var(--forest-dark);color:var(--on-dark);border-radius:10px;padding:6px 10px;text-align:center;min-width:56px}
+.countdown b{display:block;font-size:1.2rem;line-height:1.1}
+.countdown small{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+
+/* Pestañas */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:600}
+.tab[aria-selected="true"]{background:var(--forest);border-color:var(--forest);color:var(--on-dark)}
+.more{display:block;margin:28px auto 0;border:2px solid var(--forest);background:var(--card);color:var(--forest);border-radius:999px;padding:12px 26px;font-weight:700}
+.more:hover{background:var(--forest);color:var(--on-dark)}
+
+/* Testimonios */
+.testis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.testi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px}
+.testi .stars{color:var(--gold);letter-spacing:2px}
+.testi p{color:var(--ink)}
+.testi .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-weight:700}
+.testi .av{width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--forest-dark);display:grid;place-items:center;font-weight:800}
+.testi .who small{display:block;font-weight:500;color:var(--muted)}
+.sample{font-size:.8rem;color:var(--muted);margin-top:14px}
+@media (max-width:860px){.testis{grid-template-columns:1fr}}
+
+/* Razones */
+.reasons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.reason{padding:26px;border-radius:var(--r);background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.reason .ic{width:52px;height:52px;border-radius:14px;background:var(--forest);color:var(--on-dark);display:grid;place-items:center}
+.reason h3{font-size:1.3rem;color:var(--forest-dark)}
+.reason p{color:var(--muted)}
+@media (max-width:860px){.reasons{grid-template-columns:1fr}}
+
+/* Instagram */
+.insta{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.insta a{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:12px;overflow:hidden;display:grid;place-items:center;text-decoration:none}
+.insta a svg{height:70%;width:auto}
+.insta a span{position:absolute;left:8px;right:8px;bottom:8px;font-size:.72rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+@media (max-width:860px){.insta{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Footer */
+footer.site{background:var(--forest-dark);color:color-mix(in srgb,var(--on-dark) 86%,transparent)}
+footer.site .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;padding-block:48px 28px}
+footer.site h4{margin:0 0 12px;color:var(--on-dark);font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+.foot-logo{background:var(--bg);border-radius:14px;padding:10px 14px;display:inline-block;line-height:0}
+.foot-logo img{height:70px;width:auto}
+footer.site .legal{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on-dark) 18%,transparent);padding-top:18px;font-size:.8rem;opacity:.8;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+@media (max-width:860px){footer.site .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer.site .wrap{grid-template-columns:1fr}}
+
+.copy{display:inline-flex;align-items:center;gap:8px}.copy img{width:28px;height:28px;border-radius:50%;flex:none}
+/* Barra inferior (celular) */
+.bottom-nav{display:none}
+@media (max-width:860px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--forest);color:var(--on-dark);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .bottom-nav button{position:relative;border:0;background:none;color:var(--on-dark);display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 9px;font-size:.72rem;font-weight:600}
+  .bottom-nav .count{position:absolute;top:4px;left:calc(50% + 6px);background:var(--gold);color:#1b1b1b;min-width:17px;height:17px;border-radius:999px;font-size:.66rem;font-weight:800;display:grid;place-items:center}
+}
+
+/* WhatsApp */
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:34;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+@media (max-width:860px){.wa{bottom:calc(78px + env(safe-area-inset-bottom,0px))}}
+
+/* Paneles: menú, carrito, favoritos, búsqueda, detalle */
+.scrim{position:fixed;inset:0;background:rgba(10,25,14,.45);z-index:40}
+.panel{position:fixed;top:0;bottom:0;width:min(400px,100%);background:var(--bg);z-index:50;display:flex;flex-direction:column;box-shadow:0 0 30px rgba(0,0,0,.2);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .28s ease}
+.panel.right{right:0;transform:translateX(105%);padding-right:env(safe-area-inset-right,0px)}
+.panel.left{left:0;transform:translateX(-105%);padding-left:env(safe-area-inset-left,0px)}
+.panel.open{transform:none}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.panel-head h3{font-size:1.35rem;color:var(--forest-dark)}
+.x{border:0;background:var(--surface);width:38px;height:38px;border-radius:50%;font-size:1.3rem;line-height:1}
+.panel-body{flex:1;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list button,.menu-list a{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;text-decoration:none;font-size:1.02rem}
+.menu-list small{color:var(--muted);font-weight:500}
+.line-item{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center}
+.line-item .thumb{width:60px;height:60px;border-radius:12px;display:grid;place-items:center}
+.line-item .thumb svg{height:50px;width:auto}
+.line-item b{display:block;font-size:.95rem;line-height:1.25}
+.line-item small{color:var(--muted);font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700}
+.qty span{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.panel-foot{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.ship-bar{height:8px;border-radius:999px;background:var(--surface);overflow:hidden}
+.ship-bar i{display:block;height:100%;background:var(--forest);border-radius:999px;transition:width .3s}
+.ship-msg{font-size:.86rem;color:var(--muted)}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums}
+.tot.big{font-weight:800;font-size:1.2rem;color:var(--forest-dark)}
+.checkout{border:0;background:var(--forest);color:var(--on-dark);border-radius:999px;padding:14px;font-weight:800;font-size:1rem}
+.checkout:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:.78rem;color:var(--muted);text-align:center}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:32px 18px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--forest-dark);font-size:1.1rem;margin-bottom:4px}
+
+.search-panel{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--bg);box-shadow:var(--shadow);padding-top:env(safe-area-inset-top,0px);max-height:90vh;display:flex;flex-direction:column}
+.search-panel .wrap{padding-block:16px;display:flex;gap:10px;align-items:center}
+.search-box{flex:1;display:flex;align-items:center;gap:8px;border:2px solid var(--forest);border-radius:999px;padding:0 16px}
+.search-box input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;padding:12px 0;font-size:1.05rem}
+.results{overflow:auto;padding-bottom:16px}
+.results .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.result{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--card);text-align:left}
+.result .thumb{width:52px;height:52px;border-radius:10px;display:grid;place-items:center}
+.result .thumb svg{height:44px;width:auto}
+.result b{display:block;font-size:.95rem}
+.result small{color:var(--muted)}
+
+.modal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px}
+.modal-card{background:var(--bg);border-radius:20px;max-width:820px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-card .pic{display:grid;place-items:center;min-height:320px;border-radius:20px 0 0 20px}
+.modal-card .pic svg{height:260px;width:auto;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))}
+.modal-card .info{padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.modal-card h3{font-size:1.8rem;color:var(--forest-dark)}
+.modal-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.modal-card li{display:flex;gap:8px}
+.modal-card li::before{content:"✓";color:var(--forest);font-weight:800}
+.modal-card .x{position:absolute;top:12px;right:12px;z-index:1}
+.modal-card .legal-mini{font-size:.76rem;color:var(--muted)}
+@media (max-width:700px){.modal-card{grid-template-columns:1fr}.modal-card .pic{min-height:220px;border-radius:20px 20px 0 0}.modal-card .pic svg{height:190px}}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:70;font-size:.92rem;max-width:calc(100% - 32px);text-align:center}
+@media (max-width:860px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+</style>
+
+<div class="proto">Prototipo de prueba · Precios, fechas y testimonios de ejemplo</div>
+<div class="announce"><div class="wrap"><a href="index.html" style="text-decoration:none">← <b>Conoce Vitalion</b></a><span>🚚 <b>Envío gratis</b> desde $150.000</span><span>💵 Paga <b>contra entrega</b> en toda Colombia</span></div></div>
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="left">
+      <button class="icon-btn" id="open-menu" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+      <span class="label">Menú</span>
+    </div>
+    <a class="logo" href="#inicio" aria-label="Vitalion, inicio"><img src="img/logo-header.png" alt="Vitalion"></a>
+    <div class="right">
+      <button class="icon-btn" id="open-search" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button class="icon-btn hide-sm" id="open-favs" aria-label="Favoritos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="count" data-fav-count>0</span></button>
+      <button class="icon-btn" id="open-cart" aria-label="Carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.5 9h-10z"/><path d="M6 7 5 4H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="count" data-cart-count>0</span></button>
+    </div>
+  </div>
+  <nav class="cats-nav" aria-label="Categorías">
+    <div class="wrap"><ul id="cats-nav"></ul></div>
+  </nav>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <svg class="leafs" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2"><path d="M80 480C140 360 120 220 40 120"/><path d="M80 430c-40-20-70-20-100 0M90 380c-50-10-80 0-100 20M95 320c-40-20-70-10-90 10M90 260c-30-30-60-30-80-20"/><path d="M1140 500c-60-120-40-260 40-360"/><path d="M1140 440c40-20 70-20 100 0M1130 380c50-10 80 0 100 20M1125 320c40-20 70-10 90 10M1130 260c30-30 60-30 80-20"/></g></svg>
+  <div class="wrap">
+    <div>
+      <span class="kicker">Semana Vitalion</span>
+      <h1>Cuida tu salud <span>a mitad de precio</span></h1>
+      <div class="big">Hasta <em>40%</em> de descuento</div>
+      <p class="dates">Del 1 al 7 de diciembre · Pagas cuando te llegue</p>
+      <div class="ctas">
+        <a class="btn btn-gold" href="#ofertas">Ver ofertas</a>
+        <a class="btn btn-line" href="#categorias">Explorar categorías</a>
+      </div>
+      <p class="terms">Promoción de ejemplo válida solo en esta tienda o hasta agotar existencias. No acumulable con otras promociones. Las imágenes son ilustrativas.</p>
+    </div>
+    <div class="hero-art" id="hero-art" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="sec" id="categorias">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Nuestras categorías</p><h2>Elige cómo prefieres tomarlos</h2></div></div>
+    <div class="circles" id="circles"></div>
+  </div>
+</section>
+
+<section class="sec offers" id="ofertas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow" style="color:var(--deal)">Semana Vitalion</p><h2>Ofertas que no puedes dejar pasar</h2></div>
+      <div class="countdown" aria-label="Tiempo restante de la promoción (ejemplo)"><div><b id="cd-d">0</b><small>días</small></div><div><b id="cd-h">00</b><small>horas</small></div><div><b id="cd-m">00</b><small>min</small></div></div>
+    </div>
+    <div class="grid" id="offers-grid"></div>
+  </div>
+</section>
+
+<section class="sec" id="tienda">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Compra por categoría</p><h2 id="shop-title">Cápsulas</h2></div><p id="shop-count" style="color:var(--muted)"></p></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Categorías de productos"></div>
+    <div class="grid" id="shop-grid"></div>
+    <button class="more" id="more" hidden>Ver más</button>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--surface);border-block:1px solid var(--line)" id="testimonios">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Nuestros testimonios</p><h2>Lo que dicen nuestros clientes</h2></div></div>
+    <div class="testis">
+      <article class="testi"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p>“Pedí el colágeno un lunes y el miércoles ya lo tenía en la casa. Pagué al recibir, sin complicaciones.”</p><div class="who"><span class="av">M</span><span>Cliente de ejemplo<small>Medellín</small></span></div></article>
+      <article class="testi"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p>“Me asesoraron por WhatsApp para elegir el magnesio que necesitaba. Muy buena atención.”</p><div class="who"><span class="av">J</span><span>Cliente de ejemplo<small>Bogotá</small></span></div></article>
+      <article class="testi"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><p>“Las gomitas de vinagre de manzana tienen muy buen sabor y ya hacen parte de mi rutina.”</p><div class="who"><span class="av">L</span><span>Cliente de ejemplo<small>Cali</small></span></div></article>
+    </div>
+    <p class="sample">Testimonios de ejemplo para el diseño. Reemplázalos por reseñas reales de tus clientes antes de publicar.</p>
+  </div>
+</section>
+
+<section class="sec" id="razones">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">Razones para comprar</p><h2>Comprar en Vitalion es fácil y seguro</h2></div></div>
+    <div class="reasons">
+      <article class="reason"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Productos con registro sanitario</h3><p>Suplementos fabricados en Colombia con registro INVIMA y los estándares de calidad del fabricante.</p></article>
+      <article class="reason"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg></div><h3>Pagas cuando te llega</h3><p>Haz tu pedido sin tarjeta y paga en efectivo al recibirlo. Enviamos a ciudades y municipios de todo el país.</p></article>
+      <article class="reason"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div><h3>Te asesoramos de verdad</h3><p>Cuéntanos qué buscas por WhatsApp y te ayudamos a elegir el suplemento que mejor acompaña tu rutina.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="instagram">
+  <div class="wrap">
+    <div class="sec-head"><div><p class="eyebrow">@vitalion5</p><h2>Síguenos en Instagram</h2></div><a class="link" href="https://www.instagram.com/vitalion5/" target="_blank" rel="noopener">Ver perfil</a></div>
+    <div class="insta" id="insta"></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <span class="foot-logo"><img src="img/logo-completo.png" alt="Vitalion, e-commerce de salud y bienestar"></span>
+      <p style="margin-top:14px;max-width:36ch">Suplementos naturales para tu bienestar, con envío a toda Colombia y pago contra entrega.</p>
+    </div>
+    <div><h4>Categorías</h4><ul id="foot-cats"></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="index.html#nosotros">Sobre Vitalion</a></li><li><a href="index.html#preguntas">Preguntas frecuentes</a></li><li><a href="legal.html#envios">Envíos, cambios y devoluciones</a></li><li><a href="legal.html#terminos">Términos y condiciones</a></li><li><a href="legal.html#privacidad">Política de privacidad</a></li><li><a href="index.html#contacto">Contáctanos</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="https://www.instagram.com/vitalion5/" target="_blank" rel="noopener">Instagram · @vitalion5</a></li><li><a href="https://wa.link/if5ewz" target="_blank" rel="noopener">WhatsApp · wa.link/if5ewz</a></li></ul></div>
+    <p class="legal"><span>Los suplementos dietarios no son medicamentos y no suplen una alimentación equilibrada. Consulta a tu médico antes de consumirlos si estás en embarazo, lactancia, tomas medicamentos o tienes alguna condición de salud.</span><span class="copy"><img src="img/digital-empire.png" alt="Digital Empire" width="28" height="28">© 2026 Digital Empire. Todos los derechos reservados.</span></p>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Navegación rápida">
+  <button id="bn-menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menú</button>
+  <button id="bn-home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button>
+  <button id="bn-search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar</button>
+  <button id="bn-favs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Favoritos<span class="count" data-fav-count>0</span></button>
+  <button id="bn-cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h13l-1.5 9h-10z"/><path d="M6 7 5 4H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>Carrito<span class="count" data-cart-count>0</span></button>
+</nav>
+
+<a class="wa" href="https://wa.link/if5ewz" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="panel left" id="menu" aria-label="Menú" aria-hidden="true">
+  <div class="panel-head"><h3>Menú</h3><button class="x" data-close aria-label="Cerrar menú">×</button></div>
+  <div class="panel-body"><ul class="menu-list" id="menu-list"></ul></div>
+</aside>
+
+<aside class="panel right" id="cart" aria-label="Carrito" aria-hidden="true">
+  <div class="panel-head"><h3>Tu carrito</h3><button class="x" data-close aria-label="Cerrar carrito">×</button></div>
+  <div class="panel-body" id="cart-items"></div>
+  <div class="panel-foot">
+    <div class="ship-bar"><i id="ship-bar" style="width:0"></i></div>
+    <p class="ship-msg" id="ship-msg"></p>
+    <div class="tot"><span>Subtotal</span><span id="sub">$0</span></div>
+    <div class="tot"><span>Envío</span><span id="ship">—</span></div>
+    <div class="tot big"><span>Total</span><span id="total">$0</span></div>
+    <button class="checkout" id="checkout" disabled>Pedir y pagar al recibir</button>
+    <p class="note">En Shopify este botón abre el formulario de contra entrega y el pedido pasa a Dropi.</p>
+  </div>
+</aside>
+
+<aside class="panel right" id="favs" aria-label="Favoritos" aria-hidden="true">
+  <div class="panel-head"><h3>Favoritos</h3><button class="x" data-close aria-label="Cerrar favoritos">×</button></div>
+  <div class="panel-body" id="fav-items"></div>
+</aside>
+
+<div class="search-panel" id="search" hidden>
+  <div class="wrap">
+    <label class="search-box" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca: colágeno, magnesio, sueño…" autocomplete="off"></label>
+    <button class="x" data-close aria-label="Cerrar búsqueda">×</button>
+  </div>
+  <div class="results"><div class="wrap" id="results"></div></div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-name">
+    <button class="x" data-close aria-label="Cerrar">×</button>
+    <div class="pic" id="m-pic"></div>
+    <div class="info">
+      <span class="eyebrow" id="m-type"></span>
+      <h3 id="m-name"></h3>
+      <div class="prices" id="m-prices" style="padding-top:0;margin-top:0"></div>
+      <ul id="m-bens"></ul>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px">
+        <div class="qty"><button id="m-minus" aria-label="Menos">−</button><span id="m-qty">1</span><button id="m-plus" aria-label="Más">+</button></div>
+        <button class="add" id="m-add" style="margin-top:0;flex:1;padding:12px 18px">Agregar al carrito</button>
+      </div>
+      <p class="legal-mini">Suplemento dietario. No es un medicamento. Imagen ilustrativa.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const fmt = n => "$" + n.toLocaleString("es-CO");
+const FREE_SHIP = 150000, SHIP = 12000, PAGE = 8;
+const $ = id => document.getElementById(id);
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+// Catálogo Vitalcom 2026: [tipo, página, nombre, beneficios]
+const RAW = [["Polvos",6,"Calostro Bovino",["Refuerza defensas.","Mejora digestión.","Aumenta energía."]],["Polvos",6,"Colagmar Colageno Marino",["Mejora firmeza de la piel.","Fortalece articulaciones.","Refuerza cabello y uñas"]],["Polvos",6,"Bayas de Goji FullCql",["Controla el apetito.","Apoya la digestión.","Aporta energía natural."]],["Polvos",6,"Mach Maca",["Aumenta energía y vitalidad.","Mejora el rendimiento físico.","Potencia el deseo sexual."]],["Polvos",7,"Citrato de Magnesio",["Relaja músculos y nervios.","Mejora la calidad del sueño.","Aumenta energía y bienestar"]],["Polvos",7,"Ossteos-D",["Fortalece huesos y articulaciones.","Disminuye inflamaciones.","Mejora la movilidad."]],["Polvos",7,"T-Green",["Mejora la digestión.","Regula el equilibrio hormonal.","Aumenta niveles de energía."]],["Polvos",7,"Creatine Monohydrate",["Aumenta fuerza y resistencia.","Mejora la recuperación muscular.","Potencia el rendimiento físico."]],["Polvos",8,"Peach Perfect",["Regula el equilibrio hormonal.","Estimula el embarazo y la fertilidad","Mejora el ciclo menstrual."]],["Polvos",8,"Bacillus Coagulans",["Refuerza la salud digestiva","Fortalece el sistema inmunológico","Aporta energía natural diaria"]],["Polvos",8,"Neocell",["Salud de la piel, cabello y uñas","Contribuye al soporte de articulaciones y tejidos conectivos"]],["Polvos",8,"Wellah Creatine",["Apoya la fuerza y el rendimiento físico","Favorece la recuperación muscular","Aporta 3 g de creatina por porción"]],["Polvos",9,"Collagen Peptides Deluxe",["Mejora la firmeza de la piel.","Fortalece cabello y uñas.","Apoya articulaciones y huesos."]],["Polvos",9,"Yerba Magic",["Acelera la quema de grasa.","Aumenta energía y enfoque.","Apoya la pérdida de peso."]],["Polvos",9,"Multi Collagen Peptides",["Mejora la salud de la piel.","Fortalece articulaciones y huesos.","Refuerza cabello y uñas."]],["Polvos",9,"Myo & D-Chiro Inositol",["Regula ciclos menstruales.","Mejora la fertilidad femenina.","Apoya el manejo del SOP"]],["Polvos",10,"CitraMag",["Relaja músculos y nervios.","Mejora la calidad del sueño.","Aumenta energía y bienestar."]],["Polvos",10,"Col-Nclin",["Mejora la digestión.","Favorece la limpieza intestinal.","Aumenta energía y bienestar."]],["Polvos",10,"Womens Creatine",["Aumenta fuerza y rendimiento físico.","Mejora la recuperación muscular.","Apoya la salud femenina con colágeno y vitaminas."]],["Polvos",10,"Circulación",["Favorece la circulación sanguínea","Apoya la oxigenación del cuerpo","Con arginina y aminoácidos"]],["Polvos",11,"Flexi",["Mejora la movilidad articular.","Reduce molestias las articulaciones.","Favorece la flexibilidad y confort diario."]],["Polvos",11,"Super Calm Nello",["Calma mental","Mejora el descanso","Reduce el estrés"]],["Polvos",11,"Nutriplus Collagen",["Contribuye al cuidado de la piel, el cabello y las uñas.","Suave para la digestión que el café tradicional por la achicoria."]],["Polvos",11,"Pump-it-up creatine",["Apoya la fuerza y el rendimiento físico","Favorece la recuperación muscular","Aporta 3 g de creatina por porción"]],["Polvos",12,"Triflex",["Mejora la movilidad articular.","Reduce molestias las articulaciones.","Favorece la flexibilidad y confort"]],["Líquidos",14,"Fbmax",["Mejora la digestión.","Favorece la limpieza intestinal.","Aumenta energía y bienestar."]],["Líquidos",14,"Citrato de Magnesio",["Relaja músculos y nervios.","Mejora la movilidad articular.","Aumenta energía y bienestar."]],["Líquidos",14,"Cranberry",["Apoya la salud urinaria.","Refuerza el sistema inmunológico.","Aporta antioxidantes naturales."]],["Líquidos",14,"Colágeno Marino",["Mejora la firmeza de la piel.","Fortalece articulaciones.","Reforza cabello y uñas."]],["Líquidos",15,"Fle-za 1000",["Fortalece articulaciones.","Disminuye inflamaciones.","Mejora la movilidad."]],["Líquidos",15,"Multimaxx Coco",["Promueve la relajación.","Mejora la calidad del sueño.","Fortalece la salud ósea."]],["Líquidos",15,"Multibrina X6",["Mejora el enfoque y la concentración.","Aumenta energía mental.","Apoya la función cerebral."]],["Líquidos",15,"Multimaxx Mango",["Mejora la firmeza de la piel.","Fortalece cabello y uñas.","Apoya articulaciones y huesos."]],["Líquidos",16,"Multimaxx Fresa",["Fortalece el sistema inmunológico.","Mejora defensas naturales.","Aumenta energía y vitalidad."]],["Líquidos",16,"Clorofila",["Desintoxica el organismo.","Aumenta energía y oxigenación.","Mejora la digestión y el aliento."]],["Líquidos",16,"Prosin",["Apoya la salud prostática","Favorece el bienestar urinario","Con licopeno, fresa y stevia"]],["Líquidos",16,"Platanazo",["Potencializador sexual masculino","Más energía y rendimiento","Mayor vitalidad masculina"]],["Líquidos",17,"Azul de Metileno",["Protege las células del envejecimiento","Apoya la salud mental y reduce el riesgo de deterioro cognitivo."]],["Líquidos",17,"SuperFull",["Apoya la energía y vitalidad","Favorece el rendimiento físico","Con maca, borojó y guaraná"]],["Líquidos",17,"Ilcesan",["Alivia molestias estomacales.","Reduce la acidez y la inflamación.","La digestión y el confort gástrico"]],["Líquidos",17,"Anti-Cellulite Oil",["Mejora la apariencia de la piel","Favorece masajes reafirmantes","Con colágeno y aceites botánicos"]],["Líquidos",18,"Bichota Sachets",["Aumenta energía y vitalidad.","Potencia el deseo sexual.","Intensifica la sensibilidad y el placer."]],["Líquidos",18,"EreQmax Sachets",["Potencia el rendimiento sexual.","Aumenta energía y vitalidad.","Mejora la resistencia masculina."]],["Líquidos",18,"EreQmax 500 ml",["Potencia el rendimiento sexual.","Aumenta energía y vitalidad.","Mejora la resistencia masculina."]],["Líquidos",18,"Melena de Leon",["Apoya la concentración y memoria","Favorece el rendimiento mental","Con melena de león y vitaminas B"]],["Líquidos",19,"Clorofila Benevolet",["Desintoxica el organismo.","Mejora la digestión.","Aumenta la energía natural."]],["Líquidos",19,"Booty Drops",["Estimula el crecimiento de glúteos.","Buena distribución de grasa corporal.","Favorece la circulación y tonificación."]],["Líquidos",19,"Colágenvit",["Mejora la firmeza de la piel.","Fortalece articulaciones, cabello uñas.","Antioxidantes y minerales esenciales."]],["Líquidos",19,"Cyperus Rotundus Oil",["Reduce la apariencia del vello","Favorece una piel más suave","Con aceite de Cyperus Rotundus"]],["Líquidos",20,"Carnitine",["Potencia el rendimiento físico.","Mejora la resistencia.","Acelera la recuperación muscular."]],["Gummies",22,"Probioticos",["Apoya la salud digestiva","Favorece el equilibrio de la microbiota","Con probióticos, piña y vitamina C"]],["Gummies",22,"Borojo Guarana",["Apoya la energía y vitalidad","Favorece el rendimiento físico","Con borojó y guaraná"]],["Gummies",22,"Vinagre de Manzana",["Mejora la digestión.","Refuerza el sistema inmunológico.","Aporta vitamina C de forma natural."]],["Gummies",22,"Cidron Manzanilla",["Favorece la relajación","Apoya una rutina de descanso","Con cidrón y manzanilla"]],["Gummies",23,"Beast Bites",["Apoya la fuerza y el rendimiento","Favorece la recuperación muscular","Aporta 5 g de creatina por porción"]],["Gummies",23,"Vinagre de Manzana",["Apoya el metabolismo energético","Contribuye al funcionamiento del sistema nervioso"]],["Gummies",23,"Citrato de Magnesio",["Apoya la función muscular","Favorece la relajación y el descanso","Con citrato de magnesio y zinc"]],["Gummies",24,"Lemme Debloat",["Ayuda con la hinchazón ocasional","Apoya la digestión y microbiota","Con prebióticos y probióticos"]],["Gummies",24,"Lemme Sleep",["Favorece conciliar el sueño","Apoya un descanso nocturno reparador","Con melatonina y magnesio"]],["Gummies",24,"Lemme Fiber",["Apoya la regularidad digestiva","Favorece la salud intestinal","Con fibra prebiótica y probióticos"]],["Jaleas",26,"Shilajit",["Aumenta la testosterona","Mejora el desempeño físico","Eleva la energía y el enfoque"]],["Cápsulas",28,"Citrato de Magnesio",["Aumenta energía y vitalidad.","Favorece la salud ósea y muscular.","Promueve calma y bienestar general."]],["Cápsulas",28,"Resveratrol",["Elasticidad y firmeza de la piel.","Estimula la producción de colágeno.","Reduce signos de envejecimiento."]],["Cápsulas",28,"Bisglicinato de Mag",["Fortalece huesos y músculos.","Promueve relajación y bienestar.","Aporta calcio, magnesio y zinc."]],["Cápsulas",28,"Turkesterone",["Estimula el crecimiento muscular.","Aumenta la fuerza física.","Potencia el rendimiento deportivo."]],["Cápsulas",29,"RedMega",["Apoya la salud cardiovascular","Aporta Omega 3 de aceite de krill","Bienestar cerebral y articular"]],["Cápsulas",29,"Proshom",["Apoya la salud prostática","Favorece el bienestar urinario","Complementa el bienestar masculino"]],["Cápsulas",29,"Clorofull",["Aumenta energía y oxigenación.","Refuerza el bienestar general.","Aporta hierro, zinc y magnesio."]],["Cápsulas",29,"Circlen",["Mejora la circulación sanguínea.","Refuerza la salud cardiovascular.","Reduce la inflamación."]],["Cápsulas",30,"XsLine",["Apoya la digestión","Favorece el bienestar intestinal","Con alcachofa, berenjena y ruibarbo"]],["Cápsulas",30,"Multi Collagen Peptides",["Elasticidad y firmeza de la piel.","Fortalece el cabello y las uñas.","Salud de las articulaciones"]],["Cápsulas",30,"Airi",["Ayuda con la hinchazón ocasional","Apoya el equilibrio intestinal","Favorece la comodidad digestiva"]],["Cápsulas",30,"Lemme Burn",["Activa el metabolismo.","Aumenta la energía.","Ayuda a quemar grasa."]],["Cápsulas",31,"Magnesium Complex",["Para función muscular, ósea y nerviosa.","Favorece el descanso y la relajación.","Bienestar general del organismo."]],["Cápsulas",31,"15 Days Clean",["Favorece la regularidad intestinal.","Apoya la limpieza digestiva.","Mejora la salud intestinal en 15 días."]],["Cápsulas",31,"Krill oil",["Absorción superior de Omega-3","Apoyo a la salud cardiovascular","3. Propiedades antiinflamatorias"]],["Cápsulas",31,"Liposomal",["Potencia la energía celular.","Combate el envejecimiento.","Mejora la salud celular y la longevidad."]],["Cápsulas",32,"Oil of Oregano",["Refuerza las defensas del organismo.","Digestión y la salud respiratoria.","Alta absorción, libre de gluten"]],["Cápsulas",32,"Height Increase",["Crecimiento y desarrollo óseo.","Factores de crecimiento naturales.","Ideal para maximizar la estatura"]],["Cápsulas",32,"Liver Detox",["Limpia y regenera el hígado.","Elimina toxinas del cuerpo.","Aumenta energía y metabolismo."]],["Cápsulas",32,"Vitamin D3 y K2",["Fortalece huesos y dientes.","Cuida el corazón y las arterias.","Refuerza el sistema inmunológico."]],["Cápsulas",33,"Magnesium Complex",["Apoya la energía diaria y el descanso.","Fórmula avanzada con múltiples magnesios para óptima absorción."]],["Cápsulas",33,"Lumbartrin",["Alivia dolores articulares y musculares.","Actúa como coadyuvante en el tratamiento de artritis y lumbalgias.."]],["Cápsulas",33,"Cata-Kor",["Apoya un envejecimiento saludable.","Optimiza la función mitocondrial.","Vitalidad, claridad mental y bienestar."]],["Cápsulas",33,"Pumpkin Seed Oil",["Apoyo a la salud prostática","Equilibrio hormonal","Soporte cardiovascular"]],["Cápsulas",34,"Uro Cap",["Apoya la energía diaria y el descanso.","Fórmula avanzada con múltiples magnesios para óptima absorción."]],["Cápsulas",34,"Meno",["Alivia síntomas de la menopausia","Reduce sofocos","Mejora el estado de ánimo"]],["Cápsulas",34,"Moto",["Activa el metabolismo","Controla antojos","Aumenta energía natural"]],["Cápsulas",34,"Lions Mane",["Mejora memoria y concentración","Favorece claridad mental y creatividad","Potencia el bienestar cerebral"]],["Cápsulas",35,"Oil of Oregano",["Refuerza el sistema inmunológico","Protege frente a bacterias y hongos","Salud respiratoria y digestiva"]],["Cápsulas",35,"Prostate Plus",["Apoya la salud prostática","Favorece el bienestar urinario","Con Saw Palmetto (Serenoa repens)"]],["Cápsulas",35,"Clearstem",["Apoya la salud y apariencia de la piel","Favorece una piel más uniforme","Con vitamina A, DIM y antioxidantes"]],["Cápsulas",35,"Remolacha",["Aumenta energía y vitalidad.","Potencia el rendimiento físico.","Mejora el bienestar general."]],["Cápsulas",36,"Mega Red",["Mejora la salud cardiovascular","Salud cerebral","fortalecimiento de articulaciones"]],["Cápsulas",36,"Muscle Peptide",["Incrementa masa muscular.","Mejora fuerza y recuperación.","Optimiza rendimiento físico."]],["Cápsulas",36,"Chlorum 6X",["Reduce olores corporales","Desintoxica desde adentro","Ideal para zonas íntimas, boca y axilas"]],["Cápsulas",36,"Body Magic",["Mantiene un aroma fresco todo el día","Elaborado con clorofila, menta y perejil"]],["Cápsulas",37,"Deos",["Refresca aliento, axilas y zona íntima","Hecho con clorofila, menta y perejil orgánico"]],["Cápsulas",37,"Melena de Leon",["Favorece la memoria y la concentración","Salud cerebral y el sistema nervioso","Reduce el estrés y mejora la mente"]],["Cápsulas",37,"Inositol Micro Incredients",["Apoya el equilibrio hormonal femenino","Favorece la regularidad del ciclo menstrual"]],["Cápsulas",37,"Citrato de Magnesio NH",["Mejora la función muscular y nerviosa","Favorece la relajación y el descanso","Salud ósea y energética"]],["Cápsulas",38,"L-Theanine",["Favorece la relajación y calma mental","Apoya el enfoque y la concentración","Aporta 200 mg de L-teanina"]],["Cápsulas",38,"Liver Cleanse Detox",["Apoya la función hepática","Con cardo mariano, diente de león y antioxidantes"]],["Cápsulas",38,"Orégano",["Apoya las defensas","Acción antioxidante","Bienestar diario"]],["Cuidado animal",40,"Pet Hemp Oil",["Alivia ansiedad y estrés en mascotas","Refuerza el sistema inmunológico con multivitaminas"]],["Cremas",42,"Magnesium Duo",["Alivia tensión muscular al instante","Spray + loción: 2 formas de aplicarlo"]],["Cremas",42,"Terra Lotus Tallow Honey",["Hidratación intensa y natural","Regenera la barrera cutánea","Protección contra agresores externo"]],["Cremas",42,"Evil Goods",["Hidratación profunda y duradera","Regeneración y reparación de la barrera cutánea"]],["Cremas",42,"Piedra de Alumbre",["Ayuda a controlar el mal olor.","Fórmula natural con piedra de alumbre."]],["Cremas",43,"Barvan",["Una barba más acondicionada","Ayuda a hidratar y suavizar el vello","Apariencia de barba más densa"]],["Cremas",43,"Dr.Melaxin",["Ayuda a exfoliar y suavizar la piel","Apariencia más uniforme","Con ácido kójico y cúrcuma"]],["Cremas",43,"Adeus",["Una barba más acondicionada","Ayuda a hidratar y suavizar el vello","Apariencia de barba más densa"]],["Té",45,"Té chino",["Energía Duradera y Natural","Control de Peso Saludable","Bienestar Integral"]],["Té",45,"Té Matcha",["Aumenta energía y concentración.","Acelera el metabolismo.","Elimina toxinas y mejora la digestión."]],["Softgel",47,"Bisglicinato de Magnesio",["Apoya la relajación muscular.","Acompaña una rutina de descanso y recuperación"]],["Softgel",47,"Oregano",["Apoya el bienestar digestivo.","Acompaña las defensas naturales del cuerpo."]],["Softgel",47,"Citrato de Mg+Calcio",["Apoya la salud ósea y muscular.","Ayuda al equilibrio de minerales.","Acompaña la relajación"]],["Softgel",47,"Calabaza",["Apoya el bienestar urinario.","Acompaña el cuidado de la próstata.","Ayuda al equilibrio y bienestar"]],["Softgel",48,"Clorofila",["Apoya la sensación de frescura","Acompaña el bienestar digestivo","Ayuda a complementar rutinas detox."]],["Softgel",48,"Calostro",["Apoya las defensas naturales.","Acompaña el bienestar digestivo.","Ayuda a fortalecer la nutrición diaria."]],["Softgel",48,"Resveratrol +NAD",["Apoya el bienestar antioxidante.","Acompaña la energía y vitalidad","Ayuda al cuidado del envejecimiento"]],["Softgel",48,"L-Arginina",["Apoya la circulación normal.","Acompaña la energía y vitalidad","Favorece el rendimiento físico."]],["Softgel",49,"Vinagre de Manzana",["Apoya el bienestar digestivo.","Acompaña el metabolismo diario.","Ayuda al equilibrio de una rutina"]],["Softgel",49,"L-Carnitina",["Apoya el metabolismo de las grasas.","Energía durante el ejercicio.","Ayuda a potenciar rutinas activas."]],["Softgel",49,"Carduus Mar",["Apoya el bienestar hepático.","Acompaña procesos digestivos.","Ayuda a complementar rutinas ."]],["Softgel",49,"Vitamina D3+K2",["Apoya la salud de huesos y dientes.","Aprovechamiento del calcio.","Bienestar muscular e inmune."]],["Softgel",50,"Melena de Leon",["Apoya la concentración y el enfoque.","Para la memoria y claridad mental.","Bienestar del sistema nervioso."]],["Softgel",50,"Citrato de Magnesio",["Apoya la relajación muscular.","Para el descanso y la recuperación.","Equilibrio del sistema nervioso."]],["Softgel",50,"Aged Garlic Extract",["Apoya la concentración y el enfoque.","Para la memoria y claridad mental.","Bienestar del sistema nervioso."]],["Softgel",50,"Cayenne Pepper",["Activa tu energía y vitalidad.","Apoya una circulación saludable.","Fórmula vegetal para el bienestar cardiovascular."]]];
+
+const HIDDEN = new Set(["Height Increase","Lumbartrin","Azul de Metileno","Chlorum 6X","Pet Hemp Oil","EreQmax Sachets","EreQmax 500 ml","Bichota Sachets","Platanazo","Booty Drops"]);
+const PENDING = new Set(["Uro Cap","Adeus","Aged Garlic Extract"]);
+const FIX = {
+  "Disminuye inflamaciones.":"Apoya el confort articular.","Potencia el deseo sexual.":"Apoya la vitalidad.",
+  "Estimula el embarazo y la fertilidad":"Acompaña el bienestar femenino","Mejora la fertilidad femenina.":"Acompaña el bienestar femenino.",
+  "Apoya el manejo del SOP":"Acompaña el equilibrio hormonal","Reduce la acidez y la inflamación.":"Favorece el confort digestivo.",
+  "La digestión y el confort gástrico":"Apoya la digestión","Aumenta la testosterona":"Apoya la vitalidad masculina",
+  "Reduce la inflamación.":"Apoya el bienestar general.","3. Propiedades antiinflamatorias":"Bienestar cerebral y articular",
+  "Limpia y regenera el hígado.":"Apoya la función hepática.","Cuida el corazón y las arterias.":"Apoya el bienestar cardiovascular.",
+  "Alivia síntomas de la menopausia":"Acompaña la etapa de la menopausia","Reduce sofocos":"Apoya el bienestar femenino",
+  "Protege frente a bacterias y hongos":"Acción antioxidante natural","Combate el envejecimiento.":"Apoya un envejecimiento saludable.",
+  "Reforza cabello y uñas.":"Refuerza cabello y uñas.","Reduce molestias las articulaciones.":"Reduce molestias en las articulaciones.",
+  "Fortalece articulaciones, cabello uñas.":"Fortalece articulaciones, cabello y uñas.","Protección contra agresores externo":"Protección contra agresores externos",
+  "Ayuda a complementar rutinas .":"Ayuda a complementar rutinas saludables.",
+  "Suave para la digestión que el café tradicional por la achicoria.":"Más suave para la digestión que el café, gracias a la achicoria.",
+  "Estimula el crecimiento muscular.":"Apoya el desarrollo muscular.","Incrementa masa muscular.":"Apoya el desarrollo muscular.",
+};
+const NAME_FIX = {"Colagmar Colageno Marino":"Colagmar Colágeno Marino","Melena de Leon":"Melena de León","Inositol Micro Incredients":"Inositol Micro Ingredients","Bisglicinato de Mag":"Bisglicinato de Magnesio","Probioticos":"Probióticos","Borojo Guarana":"Borojó Guaraná","Cidron Manzanilla":"Cidrón Manzanilla","Collagen Peptides Deluxe":"Deluxe Collagen Peptides"};
+
+const CATS = [
+  {id:"capsulas", name:"Cápsulas", src:"Cápsulas", price:39900, shape:"pill", color:"#1d5e2d"},
+  {id:"liquidos", name:"Líquidos", src:"Líquidos", price:54900, shape:"tall", color:"#e07a1f"},
+  {id:"polvos", name:"Polvos", src:"Polvos", price:49900, shape:"jar", color:"#2f5fa8"},
+  {id:"gomas", name:"Gomas", src:"Gummies", price:44900, shape:"pill", color:"#b3264a"},
+  {id:"softgel", name:"Softgel", src:"Softgel", price:42900, shape:"pill", color:"#a16207"},
+  {id:"te", name:"Té", src:"Té", price:32900, shape:"box", color:"#0f766e"},
+  {id:"jaleas", name:"Jaleas", src:"Jaleas", price:59900, shape:"jar", color:"#5b2d86"},
+  {id:"cremas", name:"Cremas", src:"Cremas", price:39900, shape:"tube", color:"#be185d"},
+];
+// Precios de referencia (precio regular) y ofertas de ejemplo
+const PRICE = {"Bisglicinato de Mag":35900,"Melena de Leon":42900,"Resveratrol":34900,"Collagen Peptides Deluxe":44900,"Calostro Bovino":46900,"Bayas de Goji FullCql":49000,"Citrato de Magnesio":43900};
+const OFFERS = [["capsulas","Melena de Leon",.5],["capsulas","Resveratrol",.5],["polvos","Calostro Bovino",.5],["polvos","Collagen Peptides Deluxe",.5],["capsulas","Bisglicinato de Mag",.5],["polvos","Bayas de Goji FullCql",.5],["liquidos","Multimaxx Mango",.3],["gomas","Vinagre de Manzana",.3]];
+const DISC = {"Multimaxx Fresa":.2,"Fle-za 1000":.2,"Lemme Sleep":.2,"Té Matcha":.25,"Shilajit":.2};
+
+const PALETTE = ["#1e6b4a","#2f5fa8","#b3264a","#e07a1f","#5b2d86","#1d2f7a","#c2410c","#0f766e","#7c3f8c","#a16207","#be185d","#15803d","#334155","#9a3412","#0e7490"];
+const LOOKS = {"Multimaxx Mango":"#e07a1f","Multimaxx Fresa":"#b3264a","Multimaxx Coco":"#3d6fb6","Fle-za 1000":"#1d2f7a","Fbmax":"#222222","Cranberry":"#7a1f2b","Melena de Leon":"#2d2a6e","Resveratrol":"#7c1d6f","Calostro Bovino":"#c2410c","Collagen Peptides Deluxe":"#0f766e","Citrato de Magnesio":"#1d4ed8"};
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+const P = RAW.filter(r => !HIDDEN.has(r[2])).map(([type, page, raw, bens], i) => {
+  const c = CATS.find(x => x.src === type);
+  const name = NAME_FIX[raw] || raw;
+  const b = PENDING.has(raw) ? ["Descripción pendiente del proveedor"] : bens.map(x => (FIX[x] || x).replace(/\.+$/, ""));
+  const offer = OFFERS.find(o => o[0] === c.id && o[1] === raw);
+  const price = PRICE[raw] || c.price;
+  const off = offer ? offer[2] : (DISC[raw] || 0);
+  return {id:i + 1, raw, name, cat:c.id, b, price, off, now: off ? Math.round(price * (1 - off) / 50) * 50 : price,
+    offer: !!offer, color: LOOKS[raw] || PALETTE[hash(name) % PALETTE.length], shape:c.shape, search: norm(name + " " + b.join(" ") + " " + c.name)};
+});
+// En Gomas hay dos "Vinagre de Manzana": la oferta aplica solo al primero
+{ const vm = P.filter(p => p.cat === "gomas" && p.raw === "Vinagre de Manzana"); vm.slice(1).forEach(p => { p.offer = false; p.off = 0; p.now = p.price; }); }
+const CATS_LIVE = CATS.filter(c => P.some(p => p.cat === c.id));
+const byId = id => P.find(p => p.id === id);
+
+// Envase ilustrado según el tipo
+function pack(p, h = 190){
+  const col = p.color, id = "g" + p.id + "_" + h;
+  const short = p.name.length > 14 ? p.name.split(" ").slice(0, 2).join(" ") : p.name;
+  const fs = short.length > 11 ? 8.5 : 10.5;
+  const shine = `<defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity=".32"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  const txt = y => `<text x="45" y="${y}" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="${fs}" fill="${col}">${short.toUpperCase()}</text>`;
+  const leaf = y => `<path d="M45 ${y}c-4 4-4 10 0 14 4-4 4-10 0-14z" fill="#1d5e2d"/>`;
+  let body;
+  switch(p.shape){
+    case "jar": body = `<rect x="14" y="40" width="62" height="16" rx="4" fill="#1b1b1b"/><rect x="8" y="54" width="74" height="120" rx="12" fill="${col}"/><rect x="12" y="82" width="66" height="64" rx="5" fill="#fff"/>${leaf(88)}${txt(122)}<rect x="8" y="54" width="74" height="120" rx="12" fill="url(#${id})"/>`; break;
+    case "pill": body = `<rect x="22" y="40" width="46" height="26" rx="5" fill="#f1f1ef"/><rect x="18" y="62" width="54" height="112" rx="10" fill="${col}"/><rect x="21" y="88" width="48" height="62" rx="4" fill="#fff"/>${leaf(93)}${txt(126)}<rect x="18" y="62" width="54" height="112" rx="10" fill="url(#${id})"/>`; break;
+    case "tube": body = `<rect x="34" y="150" width="22" height="26" rx="3" fill="#1b1b1b"/><path d="M14 20h62l-8 132H22z" fill="${col}"/><rect x="24" y="64" width="42" height="60" rx="4" fill="#fff"/>${leaf(68)}<text x="45" y="104" text-anchor="middle" font-family="Outfit, sans-serif" font-weight="800" font-size="${Math.min(fs, 8)}" fill="${col}">${short.toUpperCase()}</text><path d="M14 20h62l-8 132H22z" fill="url(#${id})"/>`; break;
+    case "box": body = `<path d="M10 52l35-14 35 14v122H10z" fill="${col}"/><path d="M45 38v136" stroke="#000" stroke-opacity=".12" stroke-width="2"/><rect x="16" y="84" width="58" height="60" rx="4" fill="#fff"/>${leaf(90)}${txt(124)}`; break;
+    default: body = `<rect x="28" y="4" width="34" height="24" rx="4" fill="#1b1b1b"/><path d="M30 28h30v14c0 6 22 12 22 30v116a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V72c0-18 22-24 22-30z" fill="${col}"/><rect x="12" y="84" width="66" height="84" rx="5" fill="#fff"/>${leaf(96)}${txt(132)}<path d="M30 28h30v14c0 6 22 12 22 30v116a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V72c0-18 22-24 22-30z" fill="url(#${id})"/>`;
+  }
+  return `<svg viewBox="0 0 90 200" height="${h}" role="img" aria-label="${p.name}">${shine}${body}</svg>`;
+}
+const tint = (c, pct = 10) => `color-mix(in srgb, ${c} ${pct}%, #ffffff)`;
+const catName = id => CATS.find(c => c.id === id).name;
+
+// Estado: carrito y favoritos (se recuerdan en este navegador si es posible)
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+let cart = store.get("vit-cart", {}), favs = new Set(store.get("vit-favs", []));
+Object.keys(cart).forEach(id => { if(!byId(+id)) delete cart[id]; });
+favs = new Set([...favs].filter(id => byId(id)));
+
+// Tarjeta de producto
+function card(p){
+  const pct = Math.round(p.off * 100);
+  return `<article class="prod">
+    <button class="pic" data-open="${p.id}" style="background:${tint(p.color)}" aria-label="Ver ${p.name}">${pct ? `<span class="pill">-${pct}%</span>` : ""}${pack(p, 180)}</button>
+    <button class="fav" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Guardar ${p.name} en favoritos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <div class="body">
+      <span class="type">${catName(p.cat)}</span>
+      <h3><button data-open="${p.id}">${p.name}</button></h3>
+      <p class="ben">${p.b[0]}</p>
+      <div class="prices"><span class="now${pct ? " deal" : ""}">${fmt(p.now)}</span>${pct ? `<s>${fmt(p.price)}</s>` : ""}</div>
+      <button class="add" data-add="${p.id}">Agregar al carrito</button>
+    </div>
+  </article>`;
+}
+
+// Delegación de clics para tarjetas y listas
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-add],[data-fav],[data-open],[data-cat],[data-close]");
+  if(!t) return;
+  if(t.dataset.add){ add(+t.dataset.add); }
+  else if(t.dataset.fav){ toggleFav(+t.dataset.fav); }
+  else if(t.dataset.open){ openProduct(+t.dataset.open); }
+  else if(t.dataset.cat){ e.preventDefault(); closeAll(); selectCat(t.dataset.cat, true); }
+  else if(t.hasAttribute("data-close")){ closeAll(); }
+});
+
+// Encabezado, menú y footer
+$("cats-nav").innerHTML = CATS_LIVE.map(c => `<li><a href="#tienda" data-cat="${c.id}">${c.name}</a></li>`).join("") + `<li><a href="#ofertas" class="deal">Ofertas</a></li>`;
+$("menu-list").innerHTML = `<li><a href="#ofertas" data-close>Ofertas de la semana <small>${P.filter(p => p.offer).length}</small></a></li>` +
+  CATS_LIVE.map(c => `<li><button data-cat="${c.id}">${c.name} <small>${P.filter(p => p.cat === c.id).length}</small></button></li>`).join("") +
+  `<li><a href="index.html">Conoce Vitalion</a></li><li><a href="legal.html#envios">Envíos, cambios y devoluciones</a></li><li><a href="https://wa.link/if5ewz" target="_blank" rel="noopener">Contáctanos por WhatsApp</a></li>`;
+$("foot-cats").innerHTML = CATS_LIVE.map(c => `<li><a href="#tienda" data-cat="${c.id}">${c.name}</a></li>`).join("");
+
+// Banner
+const heroPicks = [["Melena de Leon","capsulas",150,"8%","6%","-8deg"],["Calostro Bovino","polvos",170,"60%","2%","6deg"],["Multimaxx Mango","liquidos",220,"34%","22%","0deg"],["Resveratrol","capsulas",130,"76%","48%","10deg"]];
+$("hero-art").innerHTML = heroPicks.map(([raw, cat, h, left, top, rot]) => {
+  const p = P.find(x => x.raw === raw && x.cat === cat);
+  return `<div class="float" style="left:${left};top:${top};--rot:${rot}">${pack(p, h)}</div>`;
+}).join("");
+
+// Categorías
+$("circles").innerHTML = CATS_LIVE.map(c => {
+  const sample = P.find(p => p.cat === c.id);
+  return `<button class="circle" data-cat="${c.id}"><span class="ring" style="background:${tint(c.color, 12)}">${pack({...sample, color:c.color}, 84)}</span>${c.name}<small>${P.filter(p => p.cat === c.id).length} productos</small></button>`;
+}).join("");
+
+// Ofertas
+$("offers-grid").innerHTML = P.filter(p => p.offer).map(card).join("");
+
+// Cuenta regresiva de ejemplo: termina el 7 de diciembre a las 23:59
+const END = new Date(2026, 11, 7, 23, 59, 0);
+function tick(){
+  const ms = Math.max(0, END - new Date());
+  $("cd-d").textContent = Math.floor(ms / 864e5);
+  $("cd-h").textContent = String(Math.floor(ms / 36e5) % 24).padStart(2, "0");
+  $("cd-m").textContent = String(Math.floor(ms / 6e4) % 60).padStart(2, "0");
+}
+tick(); setInterval(tick, 30000);
+
+// Compra por categoría
+let cat = "capsulas", shown = PAGE;
+$("tabs").innerHTML = CATS_LIVE.map(c => `<button class="tab" role="tab" id="tab-${c.id}" data-tab="${c.id}" aria-selected="false">${c.name}</button>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if(b) selectCat(b.dataset.tab); });
+$("more").addEventListener("click", () => { shown += PAGE; renderShop(); });
+function selectCat(id, scroll){
+  cat = id; shown = PAGE; renderShop();
+  if(scroll) $("tienda").scrollIntoView();
+}
+function renderShop(){
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === cat)));
+  const list = P.filter(p => p.cat === cat);
+  $("shop-title").textContent = catName(cat);
+  $("shop-count").textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`;
+  $("shop-grid").innerHTML = list.slice(0, shown).map(card).join("");
+  const rest = list.length - shown;
+  $("more").hidden = rest <= 0;
+  $("more").textContent = `Ver más ${catName(cat).toLowerCase()} (${rest})`;
+}
+
+// Instagram (publicaciones de ejemplo)
+const instaPicks = ["Multimaxx Fresa","Melena de Leon","Lemme Sleep","Fle-za 1000","Té Matcha","Calostro Bovino"];
+const instaCaps = ["Refuerza tu rutina","Enfoque diario","Descanso reparador","Muévete libre","Energía natural","Defensas al día"];
+$("insta").innerHTML = instaPicks.map((raw, i) => {
+  const p = P.find(x => x.raw === raw);
+  return `<a href="https://www.instagram.com/vitalion5/" target="_blank" rel="noopener" style="background:linear-gradient(160deg, ${tint(p.color, 35)}, ${p.color})">${pack(p, 120)}<span>${instaCaps[i]}</span></a>`;
+}).join("");
+
+// Paneles
+const scrim = $("scrim");
+function openPanel(id){
+  closeAll(true);
+  const el = $(id); el.classList.add("open"); el.setAttribute("aria-hidden", "false"); scrim.hidden = false;
+}
+function closeAll(keepScrim){
+  document.querySelectorAll(".panel.open").forEach(el => { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); });
+  $("search").hidden = true; $("modal").hidden = true;
+  if(!keepScrim) scrim.hidden = true;
+}
+scrim.addEventListener("click", () => closeAll());
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeAll(); });
+$("open-menu").addEventListener("click", () => openPanel("menu"));
+$("bn-menu").addEventListener("click", () => openPanel("menu"));
+$("open-cart").addEventListener("click", () => openPanel("cart"));
+$("bn-cart").addEventListener("click", () => openPanel("cart"));
+$("open-favs").addEventListener("click", () => { renderFavs(); openPanel("favs"); });
+$("bn-favs").addEventListener("click", () => { renderFavs(); openPanel("favs"); });
+$("bn-home").addEventListener("click", () => { closeAll(); window.scrollTo({top:0}); });
+function openSearch(){ closeAll(true); scrim.hidden = false; $("search").hidden = false; $("q").focus(); renderResults(); }
+$("open-search").addEventListener("click", openSearch);
+$("bn-search").addEventListener("click", openSearch);
+
+// Búsqueda
+$("q").addEventListener("input", renderResults);
+function renderResults(){
+  const q = norm($("q").value.trim());
+  const list = q ? P.filter(p => p.search.includes(q)).slice(0, 24) : P.filter(p => p.offer);
+  $("results").innerHTML = (q ? "" : `<p style="grid-column:1/-1;color:var(--muted);font-weight:600">Ofertas de la semana</p>`) + (list.length ? list.map(p =>
+    `<button class="result" data-open="${p.id}"><span class="thumb" style="background:${tint(p.color, 12)}">${pack(p, 44)}</span><span><b>${p.name}</b><small>${catName(p.cat)} · ${fmt(p.now)}</small></span></button>`).join("")
+    : `<div class="empty" style="grid-column:1/-1"><b>No encontramos “${$("q").value.trim()}”</b>Prueba con otra palabra o escríbenos por WhatsApp.</div>`);
+}
+
+// Detalle de producto
+let mId = null, mQty = 1;
+function openProduct(id){
+  const p = byId(id); mId = id; mQty = 1;
+  closeAll(true); scrim.hidden = false;
+  $("m-pic").innerHTML = pack(p, 260); $("m-pic").style.background = tint(p.color, 12);
+  $("m-type").textContent = catName(p.cat);
+  $("m-name").textContent = p.name;
+  const pct = Math.round(p.off * 100);
+  $("m-prices").innerHTML = `<span class="now${pct ? " deal" : ""}" style="font-size:1.5rem">${fmt(p.now)}</span>${pct ? `<s>${fmt(p.price)}</s><span class="pill" style="position:static">-${pct}%</span>` : ""}`;
+  $("m-bens").innerHTML = p.b.map(x => `<li>${x}</li>`).join("");
+  $("m-qty").textContent = mQty;
+  $("modal").hidden = false;
+}
+$("m-minus").addEventListener("click", () => { mQty = Math.max(1, mQty - 1); $("m-qty").textContent = mQty; });
+$("m-plus").addEventListener("click", () => { mQty++; $("m-qty").textContent = mQty; });
+$("m-add").addEventListener("click", () => { add(mId, mQty); closeAll(); });
+$("modal").addEventListener("click", e => { if(e.target.id === "modal") closeAll(); });
+
+// Favoritos
+function toggleFav(id){
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  store.set("vit-favs", [...favs]);
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => b.setAttribute("aria-pressed", String(favs.has(id))));
+  updateCounts(); if(!$("favs").hidden && $("favs").classList.contains("open")) renderFavs();
+  toast(favs.has(id) ? "Guardado en favoritos" : "Quitado de favoritos");
+}
+function renderFavs(){
+  const list = [...favs].map(byId).filter(Boolean);
+  $("fav-items").innerHTML = list.length ? list.map(p => `
+    <div class="line-item"><span class="thumb" style="background:${tint(p.color, 12)}">${pack(p, 50)}</span>
+      <div><b>${p.name}</b><small>${fmt(p.now)}</small></div>
+      <button class="add" data-add="${p.id}" style="margin:0;padding:8px 12px">Agregar</button></div>`).join("")
+    : `<div class="empty"><b>Aún no tienes favoritos</b>Toca el corazón de un producto para guardarlo aquí.</div>`;
+}
+
+// Carrito
+let toastT;
+function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2200); }
+function add(id, n = 1){ cart[id] = (cart[id] || 0) + n; saveCart(); toast(`${byId(id).name} agregado al carrito`); }
+function saveCart(){ store.set("vit-cart", cart); renderCart(); }
+$("cart-items").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if(!b) return; const id = +b.dataset.id; cart[id] += +b.dataset.q; if(cart[id] <= 0) delete cart[id]; saveCart(); });
+function updateCounts(){
+  const n = Object.values(cart).reduce((s, x) => s + x, 0);
+  document.querySelectorAll("[data-cart-count]").forEach(el => el.textContent = n);
+  document.querySelectorAll("[data-fav-count]").forEach(el => el.textContent = favs.size);
+}
+function renderCart(){
+  const ids = Object.keys(cart).map(Number);
+  $("cart-items").innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
+    <div class="line-item"><span class="thumb" style="background:${tint(p.color, 12)}">${pack(p, 50)}</span>
+      <div><b>${p.name}</b><small>${fmt(p.now)} c/u</small></div>
+      <div class="qty"><button data-id="${id}" data-q="-1" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-id="${id}" data-q="1" aria-label="Agregar uno">+</button></div></div>`; }).join("")
+    : `<div class="empty"><b>Tu carrito está vacío</b>Explora las ofertas de la semana y agrega tus favoritos.</div>`;
+  const sub = ids.reduce((s, id) => s + cart[id] * byId(id).now, 0);
+  const ship = !sub ? 0 : sub >= FREE_SHIP ? 0 : SHIP;
+  $("sub").textContent = fmt(sub);
+  $("ship").textContent = !sub ? "—" : ship ? fmt(ship) : "Gratis";
+  $("total").textContent = fmt(sub + ship);
+  $("ship-bar").style.width = Math.min(100, sub / FREE_SHIP * 100) + "%";
+  $("ship-msg").textContent = !sub ? `Envío gratis en compras desde ${fmt(FREE_SHIP)}` : sub >= FREE_SHIP ? "¡Tu envío es gratis!" : `Te faltan ${fmt(FREE_SHIP - sub)} para el envío gratis`;
+  $("checkout").disabled = !sub;
+  updateCounts();
+}
+$("checkout").addEventListener("click", () => toast("Prototipo: aquí se abre el formulario de contra entrega"));
+
+// Enlaces desde el sitio informativo: tienda.html#cat-capsulas abre esa categoría
+function routeHash(){
+  const m = location.hash.match(/^#cat-([a-z]+)$/);
+  if(m && CATS_LIVE.some(c => c.id === m[1])) selectCat(m[1], true);
+}
+window.addEventListener("hashchange", routeHash);
+
+renderShop(); renderCart(); routeHash();
+</script>

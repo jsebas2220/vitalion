@@ -1,0 +1,8 @@
+/* =========================================================
+   Componente: imagen del producto (foto real con respaldo ilustrado)
+   ========================================================= */
+.pack-photo{display:inline-flex;align-items:center;justify-content:center;max-width:100%}
+.pack-photo img{height:100%;width:auto;max-width:100%;object-fit:contain;border-radius:12px}
+.pack-photo svg{display:none}
+.pack-photo.is-missing img{display:none}
+.pack-photo.is-missing svg{display:block}

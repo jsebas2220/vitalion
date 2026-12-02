@@ -1,0 +1,5 @@
+/* =========================================================
+   Componente: crédito "© Digital Empire" del footer
+   ========================================================= */
+.copy{display:inline-flex;align-items:center;gap:8px}
+.copy img{width:28px;height:28px;border-radius:50%;flex:none}

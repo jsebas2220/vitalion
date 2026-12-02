@@ -1,0 +1,64 @@
+/* =========================================================
+   Componente: chat directo con el cliente
+   Botón flotante abajo a la derecha + ventana de conversación.
+   --chat-offset: distancia al borde inferior (la tienda la sube en celular).
+   ========================================================= */
+.chat{--chat-offset:18px}
+
+/* Botón flotante */
+.chat-launcher{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(var(--chat-offset) + env(safe-area-inset-bottom,0px));z-index:34;width:60px;height:60px;border:0;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(18,63,29,.35);transition:transform .2s,background .2s}
+.chat-launcher:hover{transform:scale(1.06);background:var(--forest-dark)}
+.chat-launcher::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--forest);animation:chat-pulse 2.4s ease-out infinite;pointer-events:none}
+.chat-launcher.is-open::before{display:none}
+.chat-icon{grid-area:1/1;display:grid;transition:opacity .2s,transform .2s}
+.chat-icon--close{opacity:0;transform:rotate(-90deg)}
+.chat-launcher.is-open .chat-icon--open{opacity:0;transform:rotate(90deg)}
+.chat-launcher.is-open .chat-icon--close{opacity:1;transform:none}
+.chat-badge{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:var(--deal);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+@keyframes chat-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+
+/* Ventana */
+.chat-window{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(var(--chat-offset) + 72px + env(safe-area-inset-bottom,0px));z-index:36;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - var(--chat-offset) - 110px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(18,63,29,.25);overflow:hidden;animation:chat-in .22s ease both}
+@keyframes chat-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+
+.chat-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--forest-dark);color:#fff}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.chat-title{flex:1;min-width:0;line-height:1.3}
+.chat-title b{display:block;font-size:1rem}
+.chat-title small{display:flex;align-items:center;gap:6px;font-size:.78rem;color:color-mix(in srgb,#fff 80%,transparent)}
+.chat-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none}
+.chat-close{width:36px;height:36px;border:0;border-radius:50%;background:color-mix(in srgb,#fff 12%,transparent);color:#fff;display:grid;place-items:center}
+.chat-close:hover{background:color-mix(in srgb,#fff 22%,transparent)}
+
+/* Conversación */
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.chat-msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg--bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.chat-msg--user{align-self:flex-end;background:var(--forest);color:#fff;border-bottom-right-radius:4px}
+.chat-typing{display:flex;gap:4px;padding:12px 14px}
+.chat-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:chat-dots 1s infinite ease-in-out}
+.chat-typing i:nth-child(2){animation-delay:.15s}
+.chat-typing i:nth-child(3){animation-delay:.3s}
+@keyframes chat-dots{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* Preguntas rápidas */
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 4px;border-top:1px solid var(--line)}
+.chat-chip{flex:none;border:1px solid var(--forest);background:var(--bg);color:var(--forest);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600}
+.chat-chip:hover{background:var(--forest);color:#fff}
+
+/* Paso a WhatsApp */
+.chat-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 12px 0;padding:9px;border-radius:12px;background:#25d366;color:#fff;font-weight:700;font-size:.9rem;text-decoration:none}
+.chat-whatsapp:hover{background:#1ebe5a}
+
+/* Campo de texto */
+.chat-form{display:flex;gap:8px;padding:10px 12px 12px}
+.chat-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--bg);outline:none;font-size:.95rem}
+.chat-form input:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 15%,transparent)}
+.chat-form button{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center}
+.chat-form button:hover{background:var(--forest-dark)}
+
+/* Celular: la ventana ocupa casi todo el ancho */
+@media (max-width:480px){
+  .chat-window{right:8px;left:8px;width:auto}
+  .chat-launcher{width:56px;height:56px}
+}

@@ -1,0 +1,16 @@
+/* =========================================================
+   Componente: botones
+   ========================================================= */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+
+.btn-green{background:var(--forest);color:var(--on-dark)}
+.btn-green:hover{background:var(--forest-dark)}
+
+.btn-ghost{border-color:var(--forest);color:var(--forest);background:transparent}
+.btn-ghost:hover{background:var(--forest);color:var(--on-dark)}
+
+.btn-gold{background:var(--gold);color:#1b1b1b}
+
+/* Borde claro, para fondos oscuros */
+.btn-line{border-color:color-mix(in srgb,var(--on-dark) 60%,transparent);color:var(--on-dark);background:transparent}
+.btn-line:hover{background:color-mix(in srgb,var(--on-dark) 14%,transparent)}

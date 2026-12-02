@@ -1,0 +1,482 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vitalion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Vitalion, e-commerce colombiano de suplementos naturales. Salud y bienestar con envío a toda Colombia y pago contra entrega.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sitio institucional de una página — header con CTA a la tienda, hero partido, nosotros, líneas de producto, por qué elegirnos, cómo comprar, consejos, preguntas, contacto, banda CTA, footer con enlaces legales */
+:root{
+  --bg:#ffffff;
+  --surface:#f4f8f3;
+  --mint:#d6ecd5;
+  --forest:#1d5e2d;
+  --forest-dark:#123f1d;
+  --ink:#16211a;
+  --muted:#5d6b61;
+  --line:#e2eae1;
+  --gold:#eaa93b;
+  --on-dark:#ffffff;
+  --card:#ffffff;
+  --shadow:0 12px 30px rgba(18,63,29,.10);
+  --font-display:"Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:"Outfit", "Segoe UI", system-ui, sans-serif;
+  --r:18px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.6}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--forest)}
+.sec{padding-block:80px}
+.sec.alt{background:var(--surface);border-block:1px solid var(--line)}
+.head{max-width:680px;margin-bottom:40px}
+.head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--forest-dark);margin-top:8px}
+.head p{color:var(--muted);margin-top:14px;font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn-green{background:var(--forest);color:var(--on-dark)}
+.btn-green:hover{background:var(--forest-dark)}
+.btn-ghost{border-color:var(--forest);color:var(--forest);background:transparent}
+.btn-ghost:hover{background:var(--forest);color:var(--on-dark)}
+.btn-gold{background:var(--gold);color:#1b1b1b}
+.todo{display:inline-block;background:#fff4dc;color:#7a4b00;border:1px dashed #e0b45a;border-radius:6px;padding:0 6px;font-size:.85em;font-weight:600}
+.proto{background:var(--gold);color:#1b1b1b;font-size:.8rem;font-weight:700;text-align:center;padding:6px 16px}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:24px;padding-block:10px}
+.logo{line-height:0;flex:none}
+.logo img{height:54px;width:auto}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+nav.main a:hover{background:var(--surface);color:var(--forest)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:var(--surface);border-radius:12px;place-items:center;cursor:pointer}
+@media (max-width:1020px){nav.main{display:none}.burger{display:grid}header.top .btn{display:none}}
+.mobile-nav{border-top:1px solid var(--line);background:var(--bg)}
+.mobile-nav a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.mobile-nav .btn{margin-block:14px;width:100%}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--surface),var(--bg))}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:72px 64px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.2rem);color:var(--forest-dark);margin-top:12px}
+.hero h1 em{font-style:normal;color:var(--forest)}
+.hero .lead{font-size:1.15rem;color:var(--muted);margin-top:18px;max-width:54ch}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px}
+.stats div{min-width:0}
+.stats b{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--forest);line-height:1.1}
+.stats span{font-size:.9rem;color:var(--muted)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:460px;width:100%;justify-self:center}
+.hero-art .disc{position:absolute;inset:4%;border-radius:50%;background:var(--mint)}
+.hero-art .disc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--forest) 30%,transparent)}
+.hero-art img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain}
+.chip{position:absolute;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;font-weight:700;font-size:.88rem;display:flex;align-items:center;gap:8px}
+.chip i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--surface);display:grid;place-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-block:48px}.hero-art{max-width:360px}}
+
+/* Nosotros */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about .story p{color:var(--muted);margin-top:16px;max-width:60ch}
+.about .story p:first-of-type{margin-top:0}
+.mv{display:grid;gap:16px;min-width:0}
+.mv article{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--card);display:grid;grid-template-columns:52px 1fr;gap:18px}
+.mv .ic{width:52px;height:52px;border-radius:14px;background:var(--mint);color:var(--forest);display:grid;place-items:center}
+.mv h3{font-size:1.35rem;color:var(--forest-dark);margin-bottom:6px}
+.mv p{color:var(--muted)}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.value{padding:22px;border-radius:var(--r);background:var(--surface)}
+.value b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.2rem;color:var(--forest-dark);margin-bottom:6px}
+.value p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.about{grid-template-columns:1fr}.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.values{grid-template-columns:1fr}}
+
+/* Líneas de producto */
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.line{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
+.line:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--forest)}
+.line .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:var(--forest);background:var(--mint)}
+.line h3{font-size:1.25rem;color:var(--forest-dark)}
+.line p{color:var(--muted);font-size:.94rem}
+.line .go{margin-top:auto;font-weight:700;color:var(--forest);font-size:.92rem}
+@media (max-width:980px){.lines{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.lines{grid-template-columns:1fr}}
+.needs{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.needs span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem}
+
+/* Por qué elegirnos */
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.why article{display:flex;flex-direction:column;gap:10px}
+.why .ic{width:52px;height:52px;border-radius:14px;background:var(--forest);color:var(--on-dark);display:grid;place-items:center}
+.why h3{font-size:1.2rem;color:var(--forest-dark)}
+.why p{color:var(--muted);font-size:.95rem}
+@media (max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.why{grid-template-columns:1fr}}
+
+/* Cómo comprar */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{position:relative;padding:26px 22px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.step .n{font-family:var(--font-display);font-size:2.6rem;line-height:1;color:var(--mint);-webkit-text-stroke:1.5px var(--forest)}
+.step b{display:block;margin:12px 0 6px;font-size:1.08rem}
+.step p{color:var(--muted);font-size:.94rem}
+.ship-note{margin-top:24px;display:flex;gap:12px;align-items:flex-start;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* Consejos */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);display:flex;flex-direction:column;min-width:0}
+.post .art{aspect-ratio:16/9;max-width:100%;display:grid;place-items:center}
+.post .body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post small{color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.post h3{font-size:1.25rem;color:var(--forest-dark)}
+.post p{color:var(--muted);font-size:.95rem}
+.post details{margin-top:auto}
+.post summary{cursor:pointer;font-weight:700;color:var(--forest);list-style:none}
+.post summary::-webkit-details-marker{display:none}
+.post details[open] summary{margin-bottom:10px}
+.post details p+p{margin-top:10px}
+@media (max-width:900px){.posts{grid-template-columns:1fr}}
+
+/* Preguntas */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq details{border-bottom:1px solid var(--line);padding-block:18px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:1.04rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-display);font-size:1.5rem;line-height:1;color:var(--forest);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:10px;max-width:65ch}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:24px}}
+
+/* Contacto */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.info-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.info-list li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center}
+.info-list .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--forest);display:grid;place-items:center}
+.info-list b{display:block}
+.info-list span{color:var(--muted)}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:16px;box-shadow:var(--shadow)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-weight:600;font-size:.92rem}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest);box-shadow:0 0 0 3px color-mix(in srgb,var(--forest) 15%,transparent)}
+.field textarea{min-height:120px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.check input{margin-top:4px;accent-color:var(--forest)}
+.form-ok{padding:14px 16px;border-radius:12px;background:var(--mint);color:var(--forest-dark);font-weight:600}
+.err{color:#b42318;font-size:.85rem;font-weight:600}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+
+/* Banda CTA */
+.cta{background:radial-gradient(120% 120% at 50% 120%, #2f8a45 0%, var(--forest) 40%, var(--forest-dark) 100%);color:var(--on-dark)}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:56px}
+.cta h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.cta p{color:color-mix(in srgb,var(--on-dark) 82%,transparent);margin-top:8px}
+
+/* Footer */
+footer.site{background:var(--forest-dark);color:color-mix(in srgb,var(--on-dark) 86%,transparent);border-top:1px solid color-mix(in srgb,var(--on-dark) 12%,transparent)}
+footer.site .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px;padding-block:52px 28px}
+footer.site h4{margin:0 0 12px;color:var(--on-dark);font-size:1rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{text-decoration:none}
+footer.site a:hover{text-decoration:underline}
+.foot-logo{background:var(--bg);border-radius:14px;padding:10px 14px;display:inline-block;line-height:0}
+.foot-logo img{height:72px;width:auto}
+footer.site .legal{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--on-dark) 18%,transparent);padding-top:18px;font-size:.8rem;opacity:.85;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+@media (max-width:900px){footer.site .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){footer.site .wrap{grid-template-columns:1fr}}
+
+.copy{display:inline-flex;align-items:center;gap:8px}.copy img{width:28px;height:28px;border-radius:50%;flex:none}
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:34;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+
+<div class="proto">Prototipo · Los datos marcados en amarillo están por completar</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Vitalion, inicio"><img src="img/logo-header.png" alt="Vitalion"></a>
+    <nav class="main" aria-label="Principal">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#productos">Productos</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#consejos">Consejos</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-green" href="tienda.html" target="_blank" rel="noopener">Ir a la tienda</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <div class="wrap">
+      <a href="#nosotros">Nosotros</a><a href="#productos">Productos</a><a href="#como-comprar">Cómo comprar</a><a href="#consejos">Consejos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+      <a class="btn btn-green" href="tienda.html" target="_blank" rel="noopener">Ir a la tienda</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">E-commerce · Salud + bienestar</p>
+      <h1>Bienestar natural para <em>tu vida diaria</em></h1>
+      <p class="lead">En Vitalion reunimos suplementos dietarios con registro sanitario para que cuidar tu salud sea fácil: los eliges en línea, te asesoramos por WhatsApp y pagas cuando te llegan a casa.</p>
+      <div class="ctas">
+        <a class="btn btn-green" href="tienda.html" target="_blank" rel="noopener">Ir a la tienda</a>
+        <a class="btn btn-ghost" href="#nosotros">Conócenos</a>
+      </div>
+      <div class="stats">
+        <div><b>+100</b><span>productos disponibles</span></div>
+        <div><b>8</b><span>presentaciones distintas</span></div>
+        <div><b>2 a 5</b><span>días hábiles de entrega</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="disc"></div>
+      <img src="img/logo-completo.png" alt="">
+      <div class="chip" style="top:6%;left:-4%"><i>💵</i>Pago contra entrega</div>
+      <div class="chip" style="bottom:12%;right:-6%"><i>🚚</i>Envíos a toda Colombia</div>
+      <div class="chip" style="bottom:-2%;left:6%"><i>🌿</i>Ingredientes naturales</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nosotros">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Quiénes somos</p>
+      <h2>Salud consciente, al alcance de todos</h2>
+    </div>
+    <div class="about">
+      <div class="story">
+        <p>Vitalion nació con una idea sencilla: que cualquier persona en Colombia pueda acceder a suplementos naturales de calidad sin complicaciones. Somos una tienda en línea que selecciona productos con registro sanitario y los lleva hasta la puerta de tu casa.</p>
+        <p>Creemos que el bienestar se construye con hábitos diarios, no con promesas milagrosas. Por eso te contamos con claridad para qué sirve cada producto, te asesoramos de forma personal y te dejamos pagar cuando recibes tu pedido.</p>
+        <p>Trabajamos con fabricantes colombianos de suplementos dietarios, fitoterapéuticos y alimentos funcionales, y despachamos a través de una red logística con cobertura nacional.</p>
+        <p style="margin-top:22px"><span class="todo">Por completar: año de fundación, ciudad y quién está detrás de la marca</span></p>
+      </div>
+      <div class="mv">
+        <article>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div>
+          <div><h3>Misión</h3><p>Acompañar a las familias colombianas en el cuidado de su salud con suplementos naturales de calidad, asesoría cercana y una experiencia de compra sencilla, segura y con pago contra entrega en todo el país.</p></div>
+        </article>
+        <article>
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <div><h3>Visión</h3><p>Ser en 2030 la tienda en línea de bienestar natural más confiable de Colombia, reconocida por la calidad de sus productos, la honestidad de su asesoría y por inspirar a miles de personas a vivir con salud consciente.</p></div>
+        </article>
+      </div>
+    </div>
+    <div class="values">
+      <div class="value"><b>Confianza</b><p>Solo vendemos productos con registro sanitario y te decimos la verdad sobre lo que hacen.</p></div>
+      <div class="value"><b>Bienestar natural</b><p>Preferimos ingredientes de origen natural: plantas, minerales, vitaminas y colágeno.</p></div>
+      <div class="value"><b>Cercanía</b><p>Detrás de cada pedido hay una persona que te escucha y te ayuda a elegir.</p></div>
+      <div class="value"><b>Transparencia</b><p>Precios claros, sin cobros ocultos, y políticas de envío y devolución fáciles de entender.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="productos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Nuestros productos</p>
+      <h2>Más de 100 suplementos en la presentación que prefieras</h2>
+      <p>Cápsulas, polvos, líquidos, gomitas y más. Toca una línea para ver sus productos en la tienda.</p>
+    </div>
+    <div class="lines" id="lines"></div>
+    <div class="needs" aria-label="Necesidades que acompañamos">
+      <span>Piel, cabello y uñas</span><span>Defensas</span><span>Huesos y articulaciones</span><span>Digestión y peso</span><span>Descanso y calma</span><span>Energía y deporte</span><span>Memoria y enfoque</span><span>Bienestar hombre y mujer</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="por-que">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Por qué elegirnos</p>
+      <h2>Comprar suplementos no tiene por qué ser complicado</h2>
+    </div>
+    <div class="why">
+      <article><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Registro sanitario</h3><p>Todos nuestros productos cuentan con registro o notificación sanitaria INVIMA vigente.</p></article>
+      <article><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>Pagas al recibir</h3><p>Haz tu pedido sin tarjeta. Pagas en efectivo cuando el transportador te lo entrega.</p></article>
+      <article><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div><h3>Envío nacional</h3><p>Llegamos a ciudades y municipios de todo el país, con número de guía para seguir tu pedido.</p></article>
+      <article><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Asesoría personal</h3><p>Escríbenos por WhatsApp y te ayudamos a elegir lo que mejor acompaña tu rutina.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="como-comprar">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Cómo comprar</p>
+      <h2>Tu pedido en cuatro pasos</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Elige tus productos</b><p>Entra a la tienda, busca por categoría o por necesidad y agrégalos al carrito.</p></div>
+      <div class="step"><div class="n">2</div><b>Deja tus datos</b><p>Nombre, celular, ciudad y dirección de entrega. No necesitas tarjeta ni crear cuenta.</p></div>
+      <div class="step"><div class="n">3</div><b>Confirmamos por WhatsApp</b><p>Te escribimos para confirmar el pedido y te enviamos el número de guía.</p></div>
+      <div class="step"><div class="n">4</div><b>Recibe y paga</b><p>Pagas en efectivo al transportador cuando el paquete llega a tu puerta.</p></div>
+    </div>
+    <div class="ship-note"><span aria-hidden="true">🚚</span><p>Las entregas tardan normalmente entre 2 y 5 días hábiles según tu ciudad. El envío es gratis en compras desde $150.000. <a href="legal.html#envios">Consulta la política de envíos, cambios y devoluciones</a>.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="consejos">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Consejos de bienestar</p>
+      <h2>Pequeños hábitos que suman</h2>
+      <p>Información general para acompañar tu rutina. No reemplaza la consulta con un profesional de la salud.</p>
+    </div>
+    <div class="posts">
+      <article class="post">
+        <div class="art" style="background:linear-gradient(135deg,#d6ecd5,#9fd0a3)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#123f1d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <div class="body"><small>Descanso · 3 min</small><h3>Cinco hábitos para dormir mejor</h3><p>El descanso empieza mucho antes de acostarte.</p>
+          <details><summary>Leer más</summary><p>Intenta acostarte y levantarte a la misma hora, incluso los fines de semana. Reduce las pantallas una hora antes de dormir y mantén tu cuarto oscuro, fresco y en silencio.</p><p>Evita el café en la tarde y las comidas pesadas en la noche. Si quieres apoyar tu rutina con un suplemento, el magnesio y la melatonina son opciones comunes; consulta antes con tu médico.</p></details>
+        </div>
+      </article>
+      <article class="post">
+        <div class="art" style="background:linear-gradient(135deg,#fde9c8,#f2c27a)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#6b3d00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-2-7-5.5-7-10a7 7 0 0 1 14 0c0 4.5-3 8-7 10z"/><path d="M12 8v6M9 11h6"/></svg></div>
+        <div class="body"><small>Belleza · 4 min</small><h3>Colágeno: qué es y cómo tomarlo</h3><p>Una proteína clave para la piel, el cabello y las articulaciones.</p>
+          <details><summary>Leer más</summary><p>El colágeno es la proteína más abundante del cuerpo y su producción disminuye con la edad. Se encuentra en suplementos en polvo, líquidos o cápsulas, a menudo hidrolizado para facilitar su absorción.</p><p>Para mejores resultados, tómalo todos los días y acompáñalo con vitamina C, que participa en su formación. La constancia es más importante que la cantidad.</p></details>
+        </div>
+      </article>
+      <article class="post">
+        <div class="art" style="background:linear-gradient(135deg,#dbe7fb,#9db8ec)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#1d2f7a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></div>
+        <div class="body"><small>Defensas · 3 min</small><h3>Cómo cuidar tus defensas en temporada de lluvias</h3><p>Alimentación, descanso y movimiento como base.</p>
+          <details><summary>Leer más</summary><p>Come frutas y verduras de colores variados, toma suficiente agua y duerme entre 7 y 8 horas. El ejercicio moderado y el manejo del estrés también ayudan.</p><p>La vitamina C, la vitamina D3, el zinc y el calostro bovino son suplementos que muchas personas usan para complementar su alimentación en estas épocas.</p></details>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="preguntas">
+  <div class="wrap faq-grid">
+    <div class="head" style="margin-bottom:0">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Resolvemos tus dudas</h2>
+      <p>¿No encuentras tu respuesta? <a href="#contacto">Escríbenos</a> y te respondemos lo antes posible.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>¿Cuánto tarda en llegar mi pedido?</summary><p>Entre 2 y 5 días hábiles según tu ciudad o municipio. Te enviamos el número de guía para que puedas seguirlo.</p></details>
+      <details><summary>¿Cómo funciona el pago contra entrega?</summary><p>Haces el pedido en la tienda sin pagar nada en línea. Cuando el transportador te entrega el paquete, le pagas el valor total en efectivo.</p></details>
+      <details><summary>¿Cuánto cuesta el envío?</summary><p>El envío es gratis en compras desde $150.000. Para compras menores, el valor del envío se muestra en el carrito antes de confirmar.</p></details>
+      <details><summary>¿Los productos tienen registro sanitario?</summary><p>Sí. Todos cuentan con registro o notificación sanitaria INVIMA, que puedes ver en la etiqueta de cada producto.</p></details>
+      <details><summary>¿Los suplementos reemplazan un medicamento?</summary><p>No. Los suplementos dietarios complementan la alimentación, pero no son medicamentos ni curan enfermedades. Si tienes una condición de salud, consulta con tu médico.</p></details>
+      <details><summary>¿Puedo devolver un producto?</summary><p>Sí. Tienes derecho de retracto dentro de los 5 días hábiles siguientes a la entrega, si el producto está sellado y sin usar. Los detalles están en la <a href="legal.html#envios">política de cambios y devoluciones</a>.</p></details>
+      <details><summary>¿Hacen envíos fuera de Colombia?</summary><p>Por ahora solo enviamos dentro de Colombia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <div class="head" style="margin-bottom:0">
+        <p class="eyebrow">Contacto</p>
+        <h2>Hablemos</h2>
+        <p>Escríbenos para resolver dudas sobre productos, pedidos o envíos.</p>
+      </div>
+      <ul class="info-list">
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span><b>WhatsApp</b><a href="https://wa.link/if5ewz" target="_blank" rel="noopener">wa.link/if5ewz</a></span></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span><b>Instagram</b><a href="https://www.instagram.com/vitalion5/" target="_blank" rel="noopener">@vitalion5</a></span></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><b>Correo</b><span class="todo">Por completar</span></span></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Horario de atención</b><span class="todo">Por completar</span></span></li>
+        <li><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b>Ubicación</b><span class="todo">Por completar: ciudad</span> · Tienda 100% en línea</span></li>
+      </ul>
+    </div>
+    <form class="card" id="contact-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-phone">Celular</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-city">Ciudad</label><input id="f-city" name="city" autocomplete="address-level2"></div>
+        <div class="field"><label for="f-topic">Tema</label><select id="f-topic" name="topic"><option>Asesoría sobre productos</option><option>Estado de mi pedido</option><option>Cambios y devoluciones</option><option>Quiero vender Vitalion</option><option>Otro</option></select></div>
+      </div>
+      <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="message" required></textarea></div>
+      <label class="check"><input type="checkbox" id="f-ok" required><span>Autorizo el tratamiento de mis datos personales según la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
+      <p class="err" id="f-err" hidden></p>
+      <button class="btn btn-green" type="submit">Enviar mensaje</button>
+      <p class="form-ok" id="f-ok-msg" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div><h2>Empieza a cuidarte hoy</h2><p>Más de 100 suplementos con envío a toda Colombia y pago contra entrega.</p></div>
+    <a class="btn btn-gold" href="tienda.html" target="_blank" rel="noopener">Ir a la tienda</a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <span class="foot-logo"><img src="img/logo-completo.png" alt="Vitalion, e-commerce de salud y bienestar"></span>
+      <p style="margin-top:14px;max-width:36ch">Suplementos naturales para tu bienestar, con envío a toda Colombia y pago contra entrega.</p>
+    </div>
+    <div><h4>Vitalion</h4><ul><li><a href="#nosotros">Quiénes somos</a></li><li><a href="#productos">Productos</a></li><li><a href="#consejos">Consejos</a></li><li><a href="tienda.html" target="_blank" rel="noopener">Tienda en línea</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#como-comprar">Cómo comprar</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="legal.html#envios">Envíos, cambios y devoluciones</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="legal.html#terminos">Términos y condiciones</a></li><li><a href="legal.html#privacidad">Política de privacidad</a></li><li><a href="legal.html#cookies">Política de cookies</a></li><li><a href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></li></ul></div>
+    <div class="legal"><span>Vitalion · NIT 8025806-8 · Los suplementos dietarios no son medicamentos y no suplen una alimentación equilibrada.</span><span class="copy"><img src="img/digital-empire.png" alt="Digital Empire" width="28" height="28">© 2026 Digital Empire. Todos los derechos reservados.</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.link/if5ewz" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+// Líneas de producto con enlace a la categoría en la tienda
+const LINES = [
+  ["capsulas","Cápsulas","40 productos","Magnesio, melena de león, colágeno, omega 3 y más, fáciles de llevar.",'<rect x="6" y="15" width="28" height="11" rx="5.5" transform="rotate(-35 20 20)"/><path d="M17 14l6 11"/>'],
+  ["polvos","Polvos","25 productos","Colágeno, calostro, creatina y mezclas para preparar en agua o batidos.",'<path d="M10 14h20l-2 20H12z"/><rect x="9" y="9" width="22" height="5" rx="2"/>'],
+  ["liquidos","Líquidos","19 productos","Multivitamínicos, colágeno líquido y fórmulas de rápida absorción.",'<path d="M16 6h8v6c0 2 6 4 6 9v13H10V21c0-5 6-7 6-9z"/><path d="M10 24h20"/>'],
+  ["softgel","Softgel","16 productos","Cápsulas blandas de magnesio, vitamina D3+K2, resveratrol y más.",'<ellipse cx="20" cy="20" rx="13" ry="8" transform="rotate(-30 20 20)"/><path d="M14 17c2-2 5-3 8-3"/>'],
+  ["gomas","Gomas","10 productos","Gomitas de vinagre de manzana, probióticos, sueño y creatina.",'<path d="M13 30c-4 0-5-5-3-9 1-3 0-6 3-8s5 1 7 1 4-3 7-1 2 5 3 8c2 4 1 9-3 9z"/>'],
+  ["cremas","Cremas","7 productos","Cuidado de la piel, la barba y alivio muscular de uso externo.",'<path d="M14 6h12l-1 4H15z"/><path d="M15 10h10l3 24H12z"/><path d="M14 20h12"/>'],
+  ["te","Té","2 productos","Té matcha y té chino para acompañar tu energía diaria.",'<path d="M8 16h20v8a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M28 18h3a3 3 0 0 1 0 6h-3"/>'],
+  ["jaleas","Jaleas","1 producto","Jalea de shilajit para tu vitalidad, en una cucharada.",'<rect x="9" y="14" width="22" height="20" rx="4"/><rect x="11" y="8" width="18" height="6" rx="2"/>'],
+];
+document.getElementById("lines").innerHTML = LINES.map(([id, name, n, d, icon]) =>
+  `<a class="line" href="tienda.html#cat-${id}" target="_blank" rel="noopener"><span class="ic"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><h3>${name}</h3><p>${d}</p><span class="go">${n} →</span></a>`).join("");
+
+// Menú en celular
+const burger = document.getElementById("burger"), mnav = document.getElementById("mobile-nav");
+burger.addEventListener("click", () => { mnav.hidden = !mnav.hidden; burger.setAttribute("aria-expanded", String(!mnav.hidden)); });
+mnav.addEventListener("click", e => { if(e.target.closest("a")){ mnav.hidden = true; burger.setAttribute("aria-expanded", "false"); } });
+
+// Formulario de contacto (prototipo: no envía datos)
+const form = document.getElementById("contact-form");
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const err = document.getElementById("f-err"), ok = document.getElementById("f-ok-msg");
+  const val = id => document.getElementById(id).value.trim();
+  const name = val("f-name"), phone = val("f-phone"), msg = val("f-msg");
+  const problems = [];
+  if(!name) problems.push("tu nombre");
+  if(!/^[0-9+\s-]{7,}$/.test(phone)) problems.push("un celular válido");
+  if(!msg) problems.push("tu mensaje");
+  if(!document.getElementById("f-ok").checked) problems.push("la autorización de datos");
+  if(problems.length){ err.textContent = "Falta " + problems.join(", ") + "."; err.hidden = false; ok.hidden = true; return; }
+  err.hidden = true;
+  ok.textContent = `Gracias, ${name.split(" ")[0]}. Este es un prototipo: en la web publicada tu mensaje llegará a nuestro correo y te responderemos por WhatsApp.`;
+  ok.hidden = false;
+  form.reset();
+});
+</script>
